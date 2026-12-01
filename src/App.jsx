@@ -2,7 +2,7 @@ import ProfileCard from "./ProfileCard";
 import { useState } from "react";
 export default function App(){
   const [ searchQuery, setSearchQuery] = useState('');
-  const [ name, setName] = useState("leyla,nezifa,");
+  const [ name, setName] = useState("");
   const [ role, setRole] = useState("");
   const [ location, setLocation] = useState("");
   const profile = [
@@ -25,7 +25,9 @@ export default function App(){
       location:"Arba minch"
     }
   ]
-  const filteredProfile = profile.filter(user => user.name.toLowerCase().includes(searchQuery.toLowerCase()) || user.role.toLowerCase().includes(searchQuery.toLowerCase())
+const [profileData, setProfileData] = useState(profile);
+
+  const filteredProfile = profileData.filter(user => user.name.toLowerCase().includes(searchQuery.toLowerCase()) || user.role.toLowerCase().includes(searchQuery.toLowerCase())
     )
 
   return (
@@ -43,13 +45,28 @@ export default function App(){
           <ProfileCard key = {pro.id} name = {pro.name} role = {pro.role} location = {pro.location}/>
         ))
       }
-      <form action = "#">
+      <form action = "#"
+      onSubmit = {(e) => {
+        e.preventDefault();
+        name.trim() === "" || role.trim() === "" || location.trim() === "" ? alert("Please fill all the fields") :  
+        setProfileData(prev => [...prev, {id: Date.now(), name, role, location}]);
+        setName("");
+        setRole("");
+        setLocation("");
+      }}
+      >
         <label>name</label>
-        <input type="text" value={name} />
+        <input type="text" value={name} 
+        onChange={(e) => setName(e.target.value)}
+        />
         <label>role</label>
-        <input type="text" value={role} />
+        <input type="text" value={role} 
+        onChange={(e) => setRole(e.target.value)}
+        />
         <label>location</label>
-        <input type="text" value={location}/>
+        <input type="text" value={location} 
+        onChange={(e) => setLocation(e.target.value)}
+        />
         <button type="submit">Submit</button>
       </form>
     </main>
