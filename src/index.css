@@ -109,3 +109,14 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+.profile-cards {
+  border: 1px solid #ccc;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 10px;
+  background-color: #7c5d5d;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display:grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+}
