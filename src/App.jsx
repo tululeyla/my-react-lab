@@ -70,21 +70,9 @@ setProfileData(prev => prev.filter(user => user.id !== id));
 
   }
 
-  const filteredProfile = profileData.filter(user => user.name.toLowerCase().includes(searchQuery.toLowerCase()) || user.role.toLowerCase().includes(searchQuery.toLowerCase()) || user.location.toLowerCase().includes(searchQuery.toLowerCase())
-    ).filter(user => {
-      if(locationFilter === "shashemene") {
-        return user.location.toLowerCase().includes("shashemene");
-      }
-      if(locationFilter === "addis ababa") {
-        return user.location.toLowerCase().includes("addis ababa");
-      }
-      if(locationFilter === "arba minch") {
-        return user.location.toLowerCase().includes("arba minch");
-      }
-      if(locationFilter === "all") {
-      return locationFilter === "all";
-      }
-    });
+  const filteredProfile = profileData.filter(user => (user.name.toLowerCase().includes(searchQuery.toLowerCase()) || user.role.toLowerCase().includes(searchQuery.toLowerCase())) &&  ((locationFilter === "all" || user.location.toLowerCase() === locationFilter.toLowerCase())
+  
+    ) )
 
   return (
     <main style = {{ maxWidth: "1000px", margin: "40px auto", fontFamily: "sans-serif" }}>
@@ -100,6 +88,7 @@ setProfileData(prev => prev.filter(user => user.id !== id));
         <option value="addis ababa">Addis Ababa</option>
         <option value="shashemene">Shashemene</option>
         <option value="arba minch">Arba minch</option>
+        <option value="german">German</option>
       </select>
       <div className="profile-cards">
           {
@@ -107,6 +96,7 @@ setProfileData(prev => prev.filter(user => user.id !== id));
           <ProfileCard key = {pro.id} name = {pro.name} role = {pro.role} location = {pro.location} handleDelete={() => handleDelete(pro.id)}/>
         ))
       }
+      </div>
       <form action = "#"
       onSubmit = {(e) => {
         e.preventDefault();
@@ -121,21 +111,25 @@ setProfileData(prev => prev.filter(user => user.id !== id));
       }}
       style={{padding: "20px"}}
       >
-        <label>name</label>
+        
         <input type="text" value={name} 
-        onChange={(e) => setName(e.target.value)}
+        onChange={(e) => setName(e.target.value)
+        }
+        placeholder=" Enter Name"
         />
-        <label>role</label>
+      
         <input type="text" value={role} 
         onChange={(e) => setRole(e.target.value)}
+        placeholder=" Enter Role" 
         />
-        <label>location</label>
+
         <input type="text" value={location} 
         onChange={(e) => setLocation(e.target.value)}
+        placeholder=" Enter Location"
         />
         <button type="submit">Submit</button>
       </form>
-      </div>
+      
      
     </main>
   );
